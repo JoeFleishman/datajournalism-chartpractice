@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Binghamton By The Numbers</title>
+	<style>
+		body {
+			font-family: Georgia, serif;
+			max-width: 700px;
+			margin: 0 auto;
+			padding: 0 12px;
+		}
+
+		nav ul {
+			list-style-type: none;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			background: #222;
+		}
+
+		nav li {
+			float: left;
+		}
+
+		nav a {
+			display: block;
+			color: #fff;
+			padding: 10px 16px;
+			text-decoration: none;
+			font: bold 13px Arial;
+		}
+
+		nav a:hover {
+			background: #4db848;
+		}
+
+		h1 {
+			text-align: center;
+			border-bottom: 3px solid #4db848;
+			padding: 14px 0 8px;
+		}
+
+		img {
+			width: 100%;
+		}
+
+		.n {
+			font-size: 32px;
+			font-weight: bold;
+			display: block;
+			line-height: 1.2;
+		}
+
+		.stats li {
+			border-top: 1px solid #ccc;
+			padding: 12px 0;
+			line-height: 1.6;
+		}
+
+		.chart-container {
+			padding: 20px 0;
+		}
+	</style>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+	<nav>
+		<ul>
+			<li><a href="#">Home</a></li>
+			<li><a href="#">Local</a></li>
+			<li><a href="#">Campus</a></li>
+			<li><a href="#">Dining</a></li>
+			<li><a href="#">Weather</a></li>
+		</ul>
+	</nav>
+	<h1>Binghamton By The Numbers</h1>
+	<p><em>The Binghamton Daily News</em> breaks down the key facts and figures.</p>
+	<img src="https://townsquare.media/site/499/files/2020/05/2020.05.14-BING-UNIV-J.jpg" alt="Binghamton University">
+	<ul class="stats" style="list-style:none;padding:0;">
+		<li><span class="n">347</span>Days per year residents say the weather is "not that bad, actually"</li>
+		<li><span class="n">35</span>Days spent looking for on-campus parking in the morning</li>
+		<li><span class="n">$50</span>Average cost of a luxury meal at C4</li>
+		<li><span class="n">18,000</span>BU students who "didn't get into Cornell"</li>
+		<li><span class="n">140</span>Fire alarms set off daily in CIW</li>
+		<li><span class="n">100%</span>Positive experience with Bearcats Housing</li>
+		<li><span class="n">0</span>People at the Rat the year</li>
+	</ul>
+
+	<div class="chart-container">
+		<canvas id="biggerNumbersChart"></canvas>
+	</div>
+
+	<div class="chart-container">
+		<canvas id="smallerNumbersChart"></canvas>
+	</div>
+
+	<script>
+		const ctx = document.getElementById('biggerNumbersChart');
+
+		new Chart(ctx, {
+			type: 'bar',
+			data: {
+				labels: [
+					'"Not Bad" Weather Days',
+					'Parking Search Days',
+					'"Did not get into Cornell"',
+					'CIW Fire Alarms/Day'
+				],
+				datasets: [{
+					label: 'Count',
+					data: [347, 35, 18000, 140],
+					backgroundColor: [
+						'#4DB848',
+						'#36A2EB',
+						'#FF9F40',
+						'#FF6384'
+					]
+				}]
+			},
+			options: {
+				responsive: true,
+				plugins: {
+					legend: { display: false },
+					title: {
+						display: true,
+						text: 'Bigger Stats',
+						font: {
+							size: 20,
+							family: 'Georgia'
+						}
+					}
+				},
+				scales: {
+					y: {
+						ticks: { font: { family: 'Georgia' } }
+					},
+					x: {
+						ticks: { font: { family: 'Georgia', size: 11 } }
+					}
+				}
+			}
+		});
+
+		const ctx2 = document.getElementById('smallerNumbersChart');
+
+		new Chart(ctx2, {
+			type: 'bar',
+			data: {
+				labels: [
+					'Luxury Meal at C4 ($)',
+					'Housing Satisfaction (%)',
+					'People at The Rat'
+				],
+				datasets: [{
+					label: 'Value',
+					data: [50, 100, 0],
+					backgroundColor: [
+						'#9966FF',
+						'#4BC0C0',
+						'#C9CBCF'
+					]
+				}]
+			},
+			options: {
+				responsive: true,
+				plugins: {
+					legend: { display: false },
+					title: {
+						display: true,
+						text: 'Smaller Stats',
+						font: {
+							size: 20,
+							family: 'Georgia'
+						}
+					}
+				},
+				scales: {
+					y: {
+						max: 120,
+						ticks: { font: { family: 'Georgia' } }
+					},
+					x: {
+						ticks: { font: { family: 'Georgia', size: 11 } }
+					}
+				}
+			}
+		});
+	</script>
+</body>
+
+</html>
